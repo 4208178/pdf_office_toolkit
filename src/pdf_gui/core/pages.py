@@ -2,7 +2,7 @@
 
 
 def parse_page_spec(spec: str, total: int) -> list[int]:
-    """返回 0 起页索引列表；非法输入抛 ValueError。"""
+    """返回 0 起页索引列表；支持 all / last / "1,3,5" / "1-3,5"；非法抛 ValueError。"""
     spec = spec.strip().lower()
     if spec in ("", "all"):
         return list(range(total))
@@ -14,10 +14,17 @@ def parse_page_spec(spec: str, total: int) -> list[int]:
         if not part:
             continue
         try:
-            n = int(part)
+            if "-" in part:
+                a, b = part.split("-", 1)
+                start, end = int(a), int(b)
+                if start < 1 or end > total or start > end:
+                    raise ValueError(f"页码超出范围: {part}（共 {total} 页）")
+                result.extend(range(start - 1, end))
+            else:
+                n = int(part)
+                if n < 1 or n > total:
+                    raise ValueError(f"页码超出范围: {part}（共 {total} 页）")
+                result.append(n - 1)
         except ValueError:
             raise ValueError(f"无效页码: {part}") from None
-        if n < 1 or n > total:
-            raise ValueError(f"页码超出范围: {part}（共 {total} 页）")
-        result.append(n - 1)
     return result

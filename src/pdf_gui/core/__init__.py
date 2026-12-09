@@ -2,6 +2,8 @@
 
 from .compress import compress_pdf
 from .convert import pdf_to_images
+from .convert_word import pdf_to_word
+from .convert_excel import pdf_to_excel
 from .images_to_pdf import SUPPORTED_SUFFIXES, images_to_pdf
 from .merge import merge_files
 from .pages import parse_page_spec
@@ -29,6 +31,8 @@ __all__ = [
     "encrypt_pdf", "decrypt_pdf",
     "compress_pdf",
     "pdf_to_images",
+    "pdf_to_word",
+    "pdf_to_excel",
     "images_to_pdf", "SUPPORTED_SUFFIXES",
     "CancelCB", "ProgressCB", "TaskResult",
 ]

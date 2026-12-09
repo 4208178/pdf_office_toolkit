@@ -26,11 +26,10 @@ def encrypt_pdf(src, dst, user_password, owner_password=None,
         return TaskResult(False, [], str(e))
     except Exception as e:
         return TaskResult(False, [], f"无法读取 {src.name}: {e}")
-    writer = PdfWriter()
-    for i, page in enumerate(reader.pages):
+    writer = PdfWriter(clone_from=reader)
+    for i, page in enumerate(writer.pages):
         if cancel_cb and cancel_cb():
             return TaskResult(False, [], "已取消", cancelled=True)
-        writer.add_page(page)
         if progress_cb:
             progress_cb(i + 1, len(reader.pages), str(dst))
     writer.encrypt(user_password=user_password,
@@ -54,11 +53,10 @@ def decrypt_pdf(src, dst, password,
                 return TaskResult(False, [], f"{src.name} 密码错误或解密失败")
     except Exception as e:
         return TaskResult(False, [], f"{src.name} 密码错误或无法读取: {e}")
-    writer = PdfWriter()
-    for i, page in enumerate(reader.pages):
+    writer = PdfWriter(clone_from=reader)
+    for i, page in enumerate(writer.pages):
         if cancel_cb and cancel_cb():
             return TaskResult(False, [], "已取消", cancelled=True)
-        writer.add_page(page)
         if progress_cb:
             progress_cb(i + 1, len(reader.pages), str(dst))
     dst.parent.mkdir(parents=True, exist_ok=True)

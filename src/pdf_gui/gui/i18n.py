@@ -153,6 +153,16 @@ _STRINGS = {
         "imgpdf_hint": "按文件队列的顺序排版，图片等比缩放并居中。支持 "
                        "PNG / JPG / BMP / WEBP / TIFF，透明 PNG 会铺白底。",
         "bad_image": "无法读取图片",
+        # PDF转Word
+        "word_title": "PDF 转 Word",
+        "word_fmt": "输出格式",
+        "word_docx": "Word文档 (.docx)",
+        "word_dpi": "渲染 DPI",
+        # PDF转Excel
+        "excel_title": "PDF 转 Excel",
+        "excel_fmt": "输出格式",
+        "excel_xlsx": "Excel表格 (.xlsx)",
+        "excel_dpi": "渲染 DPI",
     },
     "en": {
         "app_title": "PDF Office Toolkit",
@@ -293,6 +303,16 @@ _STRINGS = {
                        "and centered. Supports PNG / JPG / BMP / WEBP / TIFF; "
                        "transparent PNGs get a white background.",
         "bad_image": "unreadable image",
+        # PDF to Word
+        "word_title": "PDF to Word",
+        "word_fmt": "Output format",
+        "word_docx": "Word document (.docx)",
+        "word_dpi": "Render DPI",
+        # PDF to Excel
+        "excel_title": "PDF to Excel",
+        "excel_fmt": "Output format",
+        "excel_xlsx": "Excel spreadsheet (.xlsx)",
+        "excel_dpi": "Render DPI",
     },
 }
 

@@ -7,7 +7,7 @@ from PIL import Image
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib.utils import ImageReader
 
-from .overlay import append_with_overlay, make_overlay
+from .overlay import make_overlay
 from .types import CancelCB, ProgressCB, TaskResult
 
 
@@ -80,8 +80,8 @@ def apply_paging_seal(src, dst, stamp_png, *, seal_height_ratio=0.4,
     n_strips, pages_per_strip = strips_for_pages(total, max_strips)
     strips = split_stamp_image(img, n_strips)
 
-    writer = PdfWriter()
-    for i, page in enumerate(reader.pages):
+    writer = PdfWriter(clone_from=reader)
+    for i, page in enumerate(writer.pages):
         if cancel_cb and cancel_cb():
             return TaskResult(False, [], "已取消", cancelled=True)
         # 旋转页先把 /Rotate 烘焙进内容，否则"右边缘"会画到视觉上的底边
@@ -106,7 +106,7 @@ def apply_paging_seal(src, dst, stamp_png, *, seal_height_ratio=0.4,
             c.drawImage(ImageReader(_img), _x, _y, _w, _h, mask="auto")
             c.restoreState()
 
-        append_with_overlay(page, make_overlay(w, h, draw), writer)
+        page.merge_page(make_overlay(w, h, draw).pages[0])
         if progress_cb:
             progress_cb(i + 1, total, str(dst))
 

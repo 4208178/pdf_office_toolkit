@@ -32,9 +32,13 @@ def parse_ranges(spec: str, total: int) -> list[range]:
 
 def _write_pages(src, out: Path, indices) -> Path:
     reader = PdfReader(src)
-    writer = PdfWriter()
+    writer = PdfWriter(clone_from=reader)
     for i in indices:
-        writer.add_page(reader.pages[i])
+        writer = writer  # pages already cloned
+    # Remove pages not in indices
+    for i in range(len(writer.pages) - 1, -1, -1):
+        if i not in indices:
+            writer.remove_page(i)
     with open(out, "wb") as f:
         writer.write(f)
     return out

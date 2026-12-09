@@ -1,4 +1,4 @@
-"""关于对话框：版本 / 版权 / 仓库 / 配色配置，居中于主窗口。"""
+"""关于对话框：版本 / 版权 / 联系方式 / 开源声明，居中于主窗口。"""
 
 import os
 import webbrowser
@@ -35,13 +35,45 @@ class AboutDialog(ctk.CTkToplevel):
                      text_color=color("muted_text")).pack(anchor="w", pady=(2, 12))
         ctk.CTkLabel(body, text=meta["copyright"]).pack(anchor="w", pady=2)
 
-        repo = meta.get("repository", "")
-        if repo:
-            ctk.CTkLabel(body, text=f"{t('about_repository')}：{repo}",
-                         wraplength=wrap, justify="left").pack(anchor="w", pady=2)
-            ctk.CTkButton(body, text=t("about_open_repo"), width=120,
-                          command=lambda: webbrowser.open(repo)
-                          ).pack(anchor="w", pady=(6, 0))
+        # 联系方式
+        contact = meta.get("contact", {})
+        if contact:
+            ctk.CTkLabel(body, text="联系方式", font=ctk.CTkFont(weight="bold")
+                         ).pack(anchor="w", pady=(12, 2))
+            email = contact.get("email", "")
+            wechat = contact.get("wechat", "")
+            if email:
+                ctk.CTkLabel(body, text=f"邮箱：{email}",
+                             wraplength=wrap, justify="left").pack(anchor="w", pady=2)
+            if wechat:
+                ctk.CTkLabel(body, text=f"微信：{wechat}",
+                             wraplength=wrap, justify="left").pack(anchor="w", pady=2)
+            note = contact.get("note", "")
+            if note:
+                ctk.CTkLabel(body, text=note, text_color=color("muted_text"),
+                             wraplength=wrap, justify="left").pack(anchor="w", pady=(4, 0))
+
+        # 开源声明
+        orig = meta.get("original_project", "")
+        if orig:
+            ctk.CTkLabel(body, text=f"基于开源项目：{orig}",
+                         text_color=color("muted_text"),
+                         wraplength=wrap, justify="left").pack(anchor="w", pady=(12, 2))
+            orig_author = meta.get("original_author", "")
+            if orig_author:
+                ctk.CTkLabel(body, text=f"原作者：{orig_author}",
+                             text_color=color("muted_text"),
+                             wraplength=wrap, justify="left").pack(anchor="w", pady=2)
+            orig_repo = meta.get("original_repository", "")
+            if orig_repo:
+                ctk.CTkLabel(body, text=f"原项目：{orig_repo}",
+                             text_color=color("muted_text"),
+                             wraplength=wrap, justify="left").pack(anchor="w", pady=2)
+            license_name = meta.get("license", "")
+            if license_name:
+                ctk.CTkLabel(body, text=f"协议：{license_name}",
+                             text_color=color("muted_text"),
+                             wraplength=wrap, justify="left").pack(anchor="w", pady=2)
 
         ctk.CTkLabel(body, text=t("about_theme"), font=ctk.CTkFont(weight="bold")
                      ).pack(anchor="w", pady=(16, 2))

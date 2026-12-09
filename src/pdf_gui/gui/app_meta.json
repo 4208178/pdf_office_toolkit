@@ -1,5 +1,14 @@
 {
-    "version": "0.1.0",
-    "copyright": "© 2026 魔都吴所谓",
-    "repository": "https://github.com/moduwusuowei/pdf-office-toolkit"
+    "version": "1.0.0",
+    "copyright": "© 2026 @2026 大耳朵",
+    "original_project": "PDF Office Toolkit",
+    "original_author": "魔都吴所谓",
+    "original_repository": "https://github.com/moduwusuowei/pdf_office_toolkit",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/moduwusuowei/pdf_office_toolkit",
+    "contact": {
+        "email": "4208178@qq.com",
+        "wechat": "w-z338899",
+        "note": "本工具基于开源项目PDF Office Toolkit封装，增加了PDF转Word/Excel功能。使用问题请联系以上方式。"
+    }
 }

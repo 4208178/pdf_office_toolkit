@@ -8,7 +8,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 
-from .overlay import append_with_overlay, make_overlay
+from .overlay import make_overlay
 from .pages import parse_page_spec
 from .types import CancelCB, ProgressCB, TaskResult
 
@@ -66,15 +66,13 @@ def _apply(src, dst, overlay_for_page, pages,
     except ValueError as e:
         return TaskResult(False, [], str(e))
     target_set = set(targets)
-    writer = PdfWriter()
-    for i, page in enumerate(reader.pages):
+    writer = PdfWriter(clone_from=reader)
+    for i, page in enumerate(writer.pages):
         if cancel_cb and cancel_cb():
             return TaskResult(False, [], "已取消", cancelled=True)
         if i in target_set:
             w, h = float(page.mediabox.width), float(page.mediabox.height)
-            append_with_overlay(page, overlay_for_page(w, h), writer)
-        else:
-            writer.add_page(page)
+            page.merge_page(overlay_for_page(w, h).pages[0])
         if progress_cb:
             progress_cb(i + 1, len(reader.pages), str(dst))
     dst.parent.mkdir(parents=True, exist_ok=True)

@@ -9,6 +9,7 @@ from .gui.i18n import get_lang, set_lang, t
 from .gui.meta import load_meta
 from .gui.panels.compress_panel import CompressPanel
 from .gui.panels.convert_panel import ConvertPanel
+from .gui.panels.excel_panel import ExcelPanel
 from .gui.panels.images_to_pdf_panel import ImageToPdfPanel
 from .gui.panels.merge_panel import MergePanel
 from .gui.panels.paging_seal_panel import PagingSealPanel
@@ -16,6 +17,7 @@ from .gui.panels.secure_panel import SecurePanel
 from .gui.panels.split_panel import SplitPanel
 from .gui.panels.stamp_panel import StampPanel
 from .gui.panels.watermark_panel import WatermarkPanel
+from .gui.panels.word_panel import WordPanel
 from .gui.settings import save_settings
 from .gui.shell import open_folder
 from .gui.theme import color
@@ -26,7 +28,7 @@ from .workers import BatchWorker
 # 各面板任务逐个追加：import …；PANELS 依序加入
 PANELS: list[type] = [MergePanel, SplitPanel, WatermarkPanel, StampPanel,
                       PagingSealPanel, SecurePanel, CompressPanel, ConvertPanel,
-                      ImageToPdfPanel]
+                      ImageToPdfPanel, WordPanel, ExcelPanel]
 
 
 class App(ctk.CTk):
